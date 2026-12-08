@@ -6,7 +6,7 @@ pipeline {
             agent {
                 docker {
                     image 'node18-alpine'
-                    reusenode true
+                    reuseNode true
                 }
             }
             steps {
