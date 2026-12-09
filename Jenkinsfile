@@ -48,9 +48,15 @@ pipeline {
                 }
             }
             steps {
-                sh 'npm install -g serve'
-                sh 'serve -s build'
-                sh 'npx playwright test'
+                sh '''
+                    npx --yes serve -s build -l 3000 &
+                    SERVER_PID=$!
+
+                    trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+
+                    npx --yes wait-on --timeout 60000 http://localhost:3000
+                    npx playwright test
+                '''
             }
         }
     }
