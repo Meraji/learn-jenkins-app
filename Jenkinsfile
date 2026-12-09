@@ -29,7 +29,7 @@ pipeline {
         
         stage ('Run tests') {
             steps {
-                sh npm test -- --watchAll=false
+                sh 'npm test -- --watchAll=false'
             }
         }
     }
