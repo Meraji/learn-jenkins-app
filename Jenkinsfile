@@ -49,9 +49,12 @@ pipeline {
                 }
             }
             steps {
-                sh 'npm install serve'
-                sh 'node_modules/.bin/serve -s build'
-                sh 'npx playwright test'
+                sh '''
+                    npm install serve
+                    node_modules/.bin/serve -s build &
+                    sleep 10
+                    npx playwright test
+                '''
             }
         }
     }
