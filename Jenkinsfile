@@ -45,10 +45,13 @@ pipeline {
                 docker {
                     image 'mcr.microsoft.com/playwright:v1.64.1-noble'
                     reuseNode true
+                    args '--ipc=host'
                 }
             }
             steps {
                 sh '''
+                    npm ci
+
                     npx --yes serve -s build -l 3000 &
                     SERVER_PID=$!
 
