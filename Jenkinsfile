@@ -26,35 +26,39 @@ pipeline {
                 sh 'test -f build/index.html'
             }
         }
-        
-        stage ('Test') {
-            agent {
-                docker {
-                    image 'node:18-alpine'
-                    reuseNode true
-                }
-            }            
-            steps {
-                sh 'echo Test stage'
-                sh 'npm test -- --watchAll=false'
-            }
-        }
 
-        stage ('E2E') {
-            agent {
-                docker {
-                    image 'mcr.microsoft.com/playwright:v1.39.0-jammy'
-                    reuseNode true
-                    args '--ipc=host'
+        stage {
+            parallel {
+                stage ('Test') {
+                    agent {
+                        docker {
+                            image 'node:18-alpine'
+                            reuseNode true
+                        }
+                    }            
+                    steps {
+                        sh 'echo Test stage'
+                        sh 'npm test -- --watchAll=false'
+                    }
                 }
-            }
-            steps {
-                sh '''
-                    npm install serve
-                    node_modules/.bin/serve -s build &
-                    sleep 10
-                    npx playwright test --reporter=html
-                '''
+
+                stage ('E2E') {
+                    agent {
+                        docker {
+                            image 'mcr.microsoft.com/playwright:v1.39.0-jammy'
+                            reuseNode true
+                            args '--ipc=host'
+                        }
+                    }
+                    steps {
+                        sh '''
+                            npm install serve
+                            node_modules/.bin/serve -s build &
+                            sleep 10
+                            npx playwright test --reporter=html
+                        '''
+                    }
+                }
             }
         }
     }
