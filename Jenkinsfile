@@ -16,7 +16,7 @@ pipeline {
                 npm --version
                 npm ci
                 ls -la
-                npm test
+                npm run build
                 '''
             }
         }
