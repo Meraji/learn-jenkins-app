@@ -43,30 +43,22 @@ pipeline {
         stage ('E2E') {
             agent {
                 docker {
-                    image 'mcr.microsoft.com/playwright:v1.39.0-jammy'
+                    image 'mcr.microsoft.com/playwright:v1.64.1-noble'
                     reuseNode true
                     args '--ipc=host'
                 }
             }
             steps {
-                sh '''
-                    npm ci
-
-                    npx --yes serve -s build -l 3000 &
-                    SERVER_PID=$!
-
-                    trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
-
-                    npx --yes wait-on --timeout 60000 http://localhost:3000
-                    npx playwright test
-                '''
+                sh 'npm install serve'
+                sh 'node_modules/.bin/serve -s build'
+                sh 'npx playwright test'
             }
         }
     }
 
     post {
         always {
-            junit 'test-results/junit.xml'
+            junit 'jest-results/junit.xml'
         }
     }
 }
