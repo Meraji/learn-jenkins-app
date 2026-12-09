@@ -27,9 +27,9 @@ pipeline {
             }
         }
 
-        stage {
+        stage ('Tests') {
             parallel {
-                stage ('Test') {
+                stage ('Jest') {
                     agent {
                         docker {
                             image 'node:18-alpine'
