@@ -32,6 +32,20 @@ pipeline {
                 sh 'npm test -- --watchAll=false'
             }
         }
+
+        stage ('E2E') {
+            agent {
+                docker {
+                    image 'mcr.microsoft.com/playwright:v1.64.1-noble'
+                    reuseNode true
+                }
+            }
+            steps {
+                sh 'npm install -g serve'
+                sh 'serve -s build'
+                sh 'npx playwright test'
+            }
+        }
     }
 
     post {
