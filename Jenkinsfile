@@ -21,19 +21,15 @@ pipeline {
             }
         }
 
-        stage ('validate if build/index.html exist') {
+        stage ('Verify build') {
             steps {
-                sh '''
-                test -f ~/build/index.html
-                '''
+                sh 'test -f build/index.html'
             }
         }
         
-        stage ('run tests') {
+        stage ('Run tests') {
             steps {
-                sh '''
-                npm run test:ci
-                '''
+                sh npm test -- --watchAll=false
             }
         }
     }
