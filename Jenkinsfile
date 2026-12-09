@@ -26,7 +26,7 @@ pipeline {
             }
         }
         
-        stage ('Run tests') {
+        stage ('Test') {
             steps {
                 sh 'echo Test stage'
                 sh 'npm test -- --watchAll=false'
